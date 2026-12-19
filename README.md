@@ -23,7 +23,47 @@ A simple
 
 #### The Sprites (PDLSprite)
 
-This is where the PDL experiments happen
-The sprite is really a set of points which are used to create a Polyline.
+This is where the PDL experiments happen. The sprite is really a set of points which are used to create a Polyline.
 It is these points that are manipulated.  The points may be translated rotated, transformed, etc.
+
+A sprite is created with a set of parameters...such as:-
+
+```
+    $gameEngine->addSprite({points=>[[10,10],[20,20],[10,20],[20,10],[20,20]],
+                velocity=>[5,5],
+                bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                name=>"test"});
+
+```
+Internally the points are converted into a pdl using 
+```
+     $self->{points}   = pdl($params{points}) ;
+```
+     
+A random Sprite could also be created: -
+
+```
+    $gameEngine->addSprite({random=>{n=>10,size=>20}},
+                velocity=>[5,5],
+                bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                name=>"test"});
+
+```
+
+
+internally a random set of points is created...
+```
+     $self->{points} =(( (random(2 , $params{random}->{n})) * ( $params{random}->{size} + 1 )))->floor;
+```
+
+
+
+```
+    $canvas_object->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2);
+```
+
+```
+  $self->{points}+=$self->{velocity};
+  
+```
 
