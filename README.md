@@ -25,8 +25,7 @@ A simple
 
 This is where the PDL experiments happen. The sprite is really a set of points which are used to create a Polyline.
 It is these points that are manipulated.  The points may be translated rotated, transformed, etc.
-
-A sprite is created with a set of parameters...such as:-
+A sprite is created with a set of parameters, such as:-
 
 ```
     $gameEngine->addSprite({points=>[[10,10],[20,20],[10,20],[20,10],[20,20]],
@@ -35,7 +34,7 @@ A sprite is created with a set of parameters...such as:-
                 name=>"test"});
 
 ```
-Internally the points are converted into a pdl using 
+Internally he points are converted into a pdl using :- 
 ```
      $self->{points}   = pdl($params{points}) ;
 ```
@@ -49,12 +48,30 @@ A random Sprite could also be created: -
                 name=>"test"});
 
 ```
+Internally a random set of points is created...PDL fortunately has a helpful way of
+creating an [ndarray populated with random data](https://github.com/PDLPorters/pdl/wiki/Create-a-piddle-of-any-dimensions-with-every-element-a-random-integer-between-MAX-and-MIN)
 
-
-internally a random set of points is created...
 ```
      $self->{points} =(( (random(2 , $params{random}->{n})) * ( $params{random}->{size} + 1 )))->floor;
 ```
+
+This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine
+
+
+```
+    $canvas_object->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2);
+```
+
+Having created the Sprite, the sprites points are updated with each cycle.  PDL makes this easy.
+All the "points" are added with the vector displacement per time interval (i.e. the velocity)
+
+
+```
+  $self->{points}+=$self->{velocity};
+  
+```
+
+
 
 
 
