@@ -71,16 +71,21 @@ All the "points" are added with the vector displacement per time interval (i.e. 
   
 ```
 
-
-
+This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine
 
 
 ```
     $canvas_object->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2);
 ```
 
+
+#### Transformations
+
+Having created the Sprite, the sprites points are updated with each cycle.  PDL makes this easy.
+All the "points" are added with the vector displacement per time interval (i.e. the velocity)
+
+
 ```
   $self->{points}+=$self->{velocity};
   
 ```
-
