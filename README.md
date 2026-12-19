@@ -33,7 +33,7 @@ A sprite is created with a set of parameters, such as:-
                 bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                 name=>"test"});
 ```
-Internally the points are converted into a **pdl** using :- 
+Internally the points are converted into a **pdl** using. :- 
 ```
      $self->{points}   = pdl($params{points}) ;
 ```
@@ -68,7 +68,9 @@ All the "points" are added with the vector displacement per time interval (i.e. 
   $self->{points}+=$self->{velocity};
 ```
 
-This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine
+This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine.
+GLAM uses an internal Vector2 object to represent 2 dimensional vectors. and the canvas uses a polyline
+method.  Other may be used in the future...but for the moment we will use just use this drawing method.
 
 
 ```
@@ -78,7 +80,7 @@ This sprites are converted into something that GLAM can understand using `unpdl`
 
 #### Transformations
 
-Having created the Sprite, the sprites points are updated with each cycle.  PDL makes this easy.
+Having created the Sprite, the sprite's points are updated with each cycle.  PDL makes this easy.
 All the "points" are added with the vector displacement per time interval (i.e. the velocity)
 
 
