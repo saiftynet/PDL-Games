@@ -1,5 +1,8 @@
 # PDL-Games
 
+<img width="600" height="428" alt="glampdl" src="https://github.com/user-attachments/assets/b35c0214-bd36-4e55-81b7-8bf469d44bfd" />
+
+
 ## Learning PDL Through Gaming (Using GLAM)
 
 PDL manipulates complex numerical data.  Games need complex data manipulations.
