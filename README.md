@@ -32,9 +32,8 @@ A sprite is created with a set of parameters, such as:-
                 velocity=>[5,5],
                 bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                 name=>"test"});
-
 ```
-Internally he points are converted into a pdl using :- 
+Internally the points are converted into a **pdl** using :- 
 ```
      $self->{points}   = pdl($params{points}) ;
 ```
@@ -46,7 +45,6 @@ A random Sprite could also be created: -
                 velocity=>[5,5],
                 bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                 name=>"test"});
-
 ```
 Internally a random set of points is created...PDL fortunately has a helpful way of
 creating an [ndarray populated with random data](https://github.com/PDLPorters/pdl/wiki/Create-a-piddle-of-any-dimensions-with-every-element-a-random-integer-between-MAX-and-MIN)
@@ -68,7 +66,6 @@ All the "points" are added with the vector displacement per time interval (i.e. 
 
 ```
   $self->{points}+=$self->{velocity};
-  
 ```
 
 This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine
