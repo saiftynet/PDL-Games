@@ -12,10 +12,17 @@ my $DELTA_TIME_SEC=1.0/$FPS;
 
 my $gl =new GLAM({height=>$WINDOW_HEIGHT,width=>$WINDOW_WIDTH,dt=>$DELTA_TIME_SEC});
 my $idea =new Game($gl->{canvas});
-$idea->{engine}->addSprite({points=>[[10,10],[20,20],[10,20]],
-                             velocity=>[5,5],
+$idea->{engine}->addSprite({ points=>[[10,10],[20,20],[10,20],[20,10],[20,20]],
+                             velocity=>[5,6],
                              bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                             onEdge=>"bounce",
                              name=>"test"});
+$idea->{engine}->addSprite({ random=>{n=>10,size=>20},,
+                             velocity=>[2,5],
+                             bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                             onEdge=>"reappear",
+                             colour=>"red",
+                             name=>"test2"});                             
 $gl->mainLoop(\&loop);
 
 sub loop{
@@ -29,7 +36,7 @@ sub loop{
 
 
 package Game;
-use GLAM::PDLGame;
+use GLAM::PDLGameEngine;
 
 sub new{
   my ($class, $gl)=@_;
