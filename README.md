@@ -26,9 +26,11 @@ A simple
 
 #### The Sprites (PDLSprite)
 
+##### `pdl`
 This is where the PDL experiments happen. The sprite is really a set of points which are used to create a Polyline.
 It is these points that are manipulated.  The points may be translated rotated, transformed, etc.
 A sprite is created with a set of parameters, such as:-
+
 
 ```
     $gameEngine->addSprite({points=>[[10,10],[20,20],[10,20],[20,10],[20,20]],
@@ -36,11 +38,12 @@ A sprite is created with a set of parameters, such as:-
                 bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                 name=>"test"});
 ```
-Internally the points are converted into a **pdl** using. :- 
+Internally the points are converted into a **ndarray** using `pdl`. :- 
 ```
      $self->{points}   = pdl($params{points}) ;
 ```
-     
+
+##### `random`     
 A random Sprite could also be created: -
 
 ```
@@ -50,31 +53,34 @@ A random Sprite could also be created: -
                 name=>"test"});
 ```
 Internally a random set of points is created...PDL fortunately has a helpful way of
-creating an [ndarray populated with random data](https://github.com/PDLPorters/pdl/wiki/Create-a-piddle-of-any-dimensions-with-every-element-a-random-integer-between-MAX-and-MIN)
+creating an [ndarray populated with random data](https://github.com/PDLPorters/pdl/wiki/Create-a-piddle-of-any-dimensions-with-every-element-a-random-integer-between-MAX-and-MIN).  `random(<dim1>,[..<dim2> etc})` creates an ndArray populated with random numbers between 0 and 1.  These are NOT truly random, unless seeded with `srandom()` or other clever ways.
 
 ```
      $self->{points} =(( (random(2 , $params{random}->{n})) * ( $params{random}->{size} + 1 )))->floor;
 ```
 
-This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine
+##### `zeroes` and `ones`
+
+Creating a pre-populated ndarray is helpful starting point, and the simplest ways may be to just use `zeroes` and `ones`.  These can be manipulated and filled with other data. `xlinvals` creates a linear series from a starting point to a end point.  The following example generates an ndarray that is populated with $n numbers from 0 - 2*pi (well, less than 2pi) to create a set of angles to make a circle
+
+```
+my $theta = zeroes($n)->xlinvals(0, 2 * PI * (1-1/$n));
+```
+
+This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine.  When perl scalars are required, an ndarray can be converted back into a Perl scalar so other modules can use the data.
 
 
 ```
     $canvas_object->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2);
 ```
 
-Having created the Sprite, the sprites points are updated with each cycle.  PDL makes this easy.
-All the "points" are added with the vector displacement per time interval (i.e. the velocity)
 
 
-```
-  $self->{points}+=$self->{velocity};
-```
+##### `unpdl`
 
-This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine.
+These sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine.
 GLAM uses an internal Vector2 object to represent 2 dimensional vectors. and the canvas uses a polyline
 method.  Other may be used in the future...but for the moment we will use just use this drawing method.
-
 
 ```
     $canvas_object->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2);
