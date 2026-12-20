@@ -56,7 +56,8 @@ Internally a random set of points is created...PDL fortunately has a helpful way
 creating an [ndarray populated with random data](https://github.com/PDLPorters/pdl/wiki/Create-a-piddle-of-any-dimensions-with-every-element-a-random-integer-between-MAX-and-MIN).  `random(<dim1>,[..<dim2> etc})` creates an ndArray populated with random numbers between 0 and 1.  These are NOT truly random, unless seeded with `srandom()` or other clever ways.
 
 ```
-     $self->{points} =(( (random(2 , $params{random}->{n})) * ( $params{random}->{size} + 1 )))->floor;
+     $points =(( (random(2 , $n_of_points)) * ( $size + 1 )))->floor;
+     # $n_of_points 2d random points of 0 - $size units longs
 ```
 
 ##### `zeroes` and `ones`
@@ -64,7 +65,8 @@ creating an [ndarray populated with random data](https://github.com/PDLPorters/p
 Creating a pre-populated ndarray is helpful starting point, and the simplest ways may be to just use `zeroes` and `ones`.  These can be manipulated and filled with other data. `xlinvals` creates a linear series from a starting point to a end point.  The following example generates an ndarray that is populated with $n numbers from 0 - 2*pi (well, less than 2pi) to create a set of angles to make a circle
 
 ```
-my $theta = zeroes($n)->xlinvals(0, 2 * PI * (1-1/$n));
+      my $theta = zeroes($n)->xlinvals(0, 2 * PI * (1-1/$n));
+      # $n angles distributed around a circle 
 ```
 
 This sprites are converted into something that GLAM can understand using `unpdl` in the Game Engine.  When perl scalars are required, an ndarray can be converted back into a Perl scalar so other modules can use the data.
