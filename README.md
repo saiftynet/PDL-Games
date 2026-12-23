@@ -97,7 +97,7 @@ The velocity vector can be modified by a acceleration vector, and then the veloc
 to all the points in the Sprite at each time interval.
 
 ```
-  $self->{velocity}+=$self->{aceleration};
+  $self->{velocity}+=$self->{acceleration};
   $self->{points}+=$self->{velocity};
 ```
 #### Tests
@@ -105,7 +105,7 @@ to all the points in the Sprite at each time interval.
 ##### `cat` , `xchg`, `minimaximum`
 
 One of the things that a sprite objects needs to be able to do is detect when it touches something or is
-at the edge of the screen.  One method maybe to get its bounding box...get the coordinates of a box that
+at the edge of the screen.  One method maybe to get its *bounding box*...get the coordinates of a box that
 contains all the points of the sprite.  Typically one could go through each of the points and collect the
 highest and lowest X and Y values.    The following does that for you in 
 
@@ -124,7 +124,7 @@ This effectively creates the bottom left and top right corners of a bounding rec
 
 ##### `at`
 
-specific values may be extracted using `at`.  Two bounding boxes from the above method can be used to test if two rectangles (containing the sprites's points) overlap, this testing for one form of collision: -
+specific values may be extracted using `at`.  Two bounding boxes from the above method can be used to test if two rectangles (containing the sprites's points) overlap, this testing for one form of *collision*: -
 
 
 ```
