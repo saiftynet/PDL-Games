@@ -100,3 +100,16 @@ to all the points in the Sprite at each time interval.
   $self->{velocity}+=$self->{aceleration};
   $self->{points}+=$self->{velocity};
 ```
+#### Tests
+
+`minimaximum`
+
+One of the things that a sprite objects needs to be able to do is detect when it touches something or is
+at the edge of the screen.  One method maybe to get its bounding box...get the coordinates of a box that
+contains all the points of the sprite.  Typically one could go through each of the points and collect the
+highest and lowest X and Y values.    The following does that for you in 
+
+```
+  my ($mins, $maxs) = $self->{points}->xchg(0, 1)->minmaximum;
+  return cat($mins, $maxs);
+```
