@@ -1,62 +1,6 @@
 package PDLGameEngine;
-  my ($self,$sprite)=@_;
-sub transform{
-  my ($self)=@_;
-  
-}
-
-sub update{
-  my ($self)=@_;
-  $self->edgeBounce() if $self->{onEdge} eq "bounce";
-  $self->edgeReappear() if $self->{onEdge} eq "reappear";
-  $self->{velocity}->slice("0")*=-1 if ($edge->[0]) ;
-  $self->{velocity}->slice("1")*=-1 if ($edge->[1]) ;
-  
-  $self->{points}+=$self->{velocity};
-}
-
-sub edgeBounce{
-  my ($self)=@_;
-  my $edge=$self->edge();
-  $self->{velocity}->slice("0")*=-1 if ($edge->[0]) ;
-  $self->{velocity}->slice("1")*=-1 if ($edge->[1]) ;
-  
-}
-
-sub edgeReappear{
-  my ($self)=@_;
-  my $edge=$self->edge();
-  $self->{points}-=pdl([[$self->{bounds}[1][0],0]]) if ($edge->[0]==1) ;
-  $self->{points}+=pdl([[$self->{bounds}[1][0],0]]) if ($edge->[0]==-1) ;
-  $self->{points}-=pdl([[0,$self->{bounds}[1][1]]]) if ($edge->[1]==1) ;
-  $self->{points}+=pdl([[0,$self->{bounds}[1][1]]]) if ($edge->[1]==-1) ;
-}
-
-sub edge{
-  my ($self)=@_;
-  my ($mins, $maxs) = $self->{points}->xchg(0, 1)->minmaximum;
-  my ($min_x, $min_y) = $mins->list;
-  my ($max_x, $max_y) = $maxs->list;
-  return [$min_x<$self->{bounds}[0][0]?-1:($max_x>$self->{bounds}[1][0]?1:0),
-          $min_y<$self->{bounds}[0][1]?-1:($max_y>$self->{bounds}[1][1]?1:0)]
-}
-
-sub collision{
-  
-}
-
-
-sub resize{
-  my ($self)=@_;
-  
-}
-
-sub position{
-  my ($self)=@_;
-  
-}package PDLGameEngine;
-
-our $VERSION='0.05';
+use strict;use warnings;
+our $VERSION='0.051';
 use PDL;
 sub new{
    my ($class,$w,$sprites)=@_;
@@ -77,6 +21,7 @@ sub addSprite{
 
 sub updateAll{
   my ($self)=@_;
+  $self->collision();
   $_->update() foreach (values %{$self->{sprites}})
   
 }
@@ -85,17 +30,52 @@ sub draw{
   my ($self)=@_;
   foreach (values %{$self->{sprites}}){
     $self->{w}->colour($_->{colour}||"yellow");
-    $self->{w}->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2);
+    $self->{w}->polyline([map {new Vector2($_)}@{unpdl($_->{points})}],2,1);
   }
 }
 
+sub collision{
+	my $self=shift;
+  my @Sprts=values %{$self->{sprites}};
+  foreach my $start (0..$#Sprts-1){
+		foreach my $test($start+1..$#Sprts){
+			$Sprts[$start]->aabbCollision($Sprts[$test])
+		}
+	}
+}
 
 
 1;
 
 package PDLSprite;
 use PDL;
+use PDL::Constants qw(PI);
 
+
+our @colours=qw/aliceblue	antiquewhite	aqua	aquamarine	azure	beige
+	bisque	black	blanchedalmond	blue	blueviolet	brown	burlywood	cadetblue
+  chartreuse	chocolate	coral	cornflowerblue	cornsilk	crimson	cyan
+  darkblue	darkcyan	darkgoldenrod	darkgray	darkgreen	darkgray
+  darkkhaki	darkmagenta	darkolivegreen	darkorange	darkorchid
+  darkred	darksalmon	darkseagreen	darkslateblue	darkslategray
+  darkslategray	darkturquoise	darkviolet	deeppink	deepskyblue
+  dimgray	dimgray	dodgerblue	firebrick	floralwhite	forestgreen	fuchsia
+  gainsboro	ghostwhite	gold	goldenrod	gray	green	greenyellow	gray	
+  honeydew	hotpink	indianred	indigo	ivory	khaki	lavender	lavenderblush	
+  lawngreen	lemonchiffon	lightblue	lightcoral	lightcyan	lightgoldenrodyellow	
+  lightgray	lightgreen	lightgray	lightpink	lightsalmon	lightseagreen	lightskyblue	
+  lightslategray	lightslategray	lightsteelblue	lightyellow	lime	
+  limegreen	linen	magenta	maroon	mediumaquamarine	mediumblue	
+  mediumorchid	mediumpurple	mediumseagreen	mediumslateblue	
+  mediumspringgreen	mediumturquoise	mediumvioletred	midnightblue	
+  mintcream	mistyrose	moccasin	navajowhite	navy	oldlace	olive	olivedrab	
+  orange	orangered	orchid	palegoldenrod	palegreen	paleturquoise	
+  palevioletred	papayawhip	peachpuff	peru	pink	plum	powderblue	
+  purple	red	rosybrown	royalblue	saddlebrown	salmon	sandybrown	
+  seagreen	seashell	sienna	silver	skyblue	slateblue	slategray	
+  slategray	snow	springgreen	steelblue	tan	teal	thistle	tomato
+	turquoise	violet	wheat	white	whitesmoke	yellow	yellowgreen/;
+  
 sub new{
    my ($class,@params)=@_;
    my %params=ref $params[0]?%{$params[0]}:@params;
@@ -107,6 +87,7 @@ sub new{
               onEdge   => $params{onEdge} // "",
               name     => $params{name}//"",
               colour   => $params{colour}//"",
+              touch    => {},
              };
              
    bless $self,$class;
@@ -118,7 +99,27 @@ sub new{
      $self->{points} =(( (random(2 , $params{random}->{n})) * ( $params{random}->{size} + 1 )))->floor;
     # print $self->{points};
    }
-   
+   elsif(exists $params{polygon}){
+     my $theta = zeroes($params{polygon}->{n})->xlinvals(0, 2 * PI * (1-1/$params{polygon}->{n}));
+     print $theta;
+     my $x = ( cos($theta) + 1 )*$params{polygon}->{size}/2 ;
+     my $y = ( sin($theta) + 1 )*$params{polygon}->{size}/2 ;
+     $self->{points} = cat($x, $y)->transpose;
+     print $self->{points};
+   }
+   elsif(exists $params{star}){
+     my ($n,$size,$depth)=@{$params{star}}{"n","size","depth"};
+     $depth//=.75;
+     my $theta = zeroes($params{star}->{n}*2)->xlinvals(0, 2 * PI * (1-1/($params{star}->{n}*2)));
+     my $odds =  zeroes($params{star}->{n}*2)->xlinvals(0, $params{star}->{n}*2-1) % 2;
+     my $spikes= (ones ($params{star}->{n}*2) - $odds*$depth ) ;
+     # print $spikes,"\n";
+     my $x =  cos($theta) * $spikes * $params{star}->{size}/2 ;
+     my $y =  sin($theta) * $spikes * $params{star}->{size}/2 ;
+     $self->{points} = cat($x, $y)->transpose;
+     # print $self->{points};
+     
+   }
    return $self;
 }
 
@@ -128,17 +129,10 @@ sub transform{
   
 }
 
-sub center{
-  
-}
-
 sub update{
   my ($self)=@_;
   $self->edgeBounce() if $self->{onEdge} eq "bounce";
   $self->edgeReappear() if $self->{onEdge} eq "reappear";
-  $self->{velocity}->slice("0")*=-1 if ($edge->[0]) ;
-  $self->{velocity}->slice("1")*=-1 if ($edge->[1]) ;
-  
   $self->{points}+=$self->{velocity};
 }
 
@@ -161,20 +155,56 @@ sub edgeReappear{
 
 sub edge{
   my ($self)=@_;
-  my ($mins, $maxs) = $self->{points}->xchg(0, 1)->minmaximum;
-  my ($min_x, $min_y) = $mins->list;
-  my ($max_x, $max_y) = $maxs->list;
-  return [$min_x<$self->{bounds}[0][0]?-1:($max_x>$self->{bounds}[1][0]?1:0),
-          $min_y<$self->{bounds}[0][1]?-1:($max_y>$self->{bounds}[1][1]?1:0)]
+  my $bb=$self->boundingBox();
+  return [$bb->at(0,0)<$self->{bounds}[0][0]?-1:($bb->at(0,1)>$self->{bounds}[1][0]?1:0),
+          $bb->at(1,0)<$self->{bounds}[0][1]?-1:($bb->at(1,1)>$self->{bounds}[1][1]?1:0)]
 }
 
-sub collision{
+sub boundingBox{
+  my ($self)=@_;
+  #my ($mins, $maxs) = $self->{points}->xchg(0, 1)->minmaximum;
+  return cat($self->{points}->xchg(0, 1)->minmaximum);
+}
+
+sub boundingCircle{
+  my ($self)=@_;
+}
+
+sub aabbCollision{  # detect bound box collisions within elements in $sprites;
+  my ($self,$other)=@_;
+  my $bb=$self->boundingBox();
+  my $aa=$other->boundingBox();
+  if (
+    $aa->at(0,0) < $bb->at(0,1) &&
+    $aa->at(0,1) > $bb->at(0,0) &&
+    $aa->at(1,0) < $bb->at(1,1) &&
+    $aa->at(1,1) > $bb->at(1,0)
+  ){
+    #print $aa,$bb," Collision between $self->{name} and $other->{name}\n";
+    $self->{colour}=(@colours)[rand()*@colours];
+    $other->{colour}=(@colours)[rand()*@colours];
+    $self->{touch}->{$other->{name}}=1;
+    $other->{touch}->{$self->{name}}=1;
+  }
+  else{
+    delete $self->{touch}->{$other->{name}};
+    delete $other->{touch}->{$self->{name}};
+  }
+}
+
+sub radiusCollision{
+  
+}
+  
+
+sub touches{
+  my ($self,$other)=@_;
+  
   
 }
 
-
 sub resize{
-  my ($self)=@_;
+  my ($self,$scale)=@_;
   
 }
 
@@ -182,13 +212,6 @@ sub position{
   my ($self)=@_;
   
 }
-
-
-sub center{
-  
-  
-}
-
 
 
 sub center{
