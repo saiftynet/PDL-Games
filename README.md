@@ -102,7 +102,7 @@ to all the points in the Sprite at each time interval.
 ```
 #### Tests
 
-`minimaximum`
+##### `cat` , `xchg`, `minimaximum`
 
 One of the things that a sprite objects needs to be able to do is detect when it touches something or is
 at the edge of the screen.  One method maybe to get its bounding box...get the coordinates of a box that
@@ -110,6 +110,14 @@ contains all the points of the sprite.  Typically one could go through each of t
 highest and lowest X and Y values.    The following does that for you in 
 
 ```
-  my ($mins, $maxs) = $self->{points}->xchg(0, 1)->minmaximum;
-  return cat($mins, $maxs);
+  cat($self->{points}->xchg(0, 1)->minmaximum);
 ```
+
+Here 
+* `xchg` swaps the two dimensions so a set of [x,y] coordinates (the points in the Sprite) becomes a collection of
+all the X values and a collection of all the Y values.
+* `minimaximum` returns the minimums and maximums of the set of X values and Y values
+* `cat` concatenates two ndarrays to restore x-y pairs
+
+This effectively creates the bottom left and top right corners of a bounding rectangle
+
