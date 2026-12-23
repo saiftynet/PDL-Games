@@ -91,11 +91,12 @@ method.  Other may be used in the future...but for the moment we will use just u
 
 #### Transformations
 
-Having created the Sprite, the sprite's points are updated with each cycle.  PDL makes this easy.
-All the "points" are added with the vector displacement per time interval (i.e. the velocity)
-
+Having created the Sprite, the sprite's points are updated with each cycle.  PDL makes this easy by
+intuitively overloading the normal operators when dealing with numbers e.g. +,-,* \ etc.
+The velocity vector can be modified by a acceleration vector, and then the velocity vector is added
+to all the points in the Sprite at each time interval.
 
 ```
+  $self->{velocity}+=$self->{aceleration};
   $self->{points}+=$self->{velocity};
-  
 ```
