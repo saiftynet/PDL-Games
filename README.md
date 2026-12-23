@@ -121,3 +121,19 @@ all the X values and a collection of all the Y values.
 
 This effectively creates the bottom left and top right corners of a bounding rectangle
 
+
+##### `at`
+
+specific values may be extracted using `at`.  Two bounding boxes from the above method can be used to test if two rectangles (containing the sprites's points) overlap, this testing for one form of collision: -
+
+
+```
+  my $bb=$self->boundingBox();
+  my $aa=$other->boundingBox();
+  if (
+    $aa->at(0,0) < $bb->at(0,1) &&
+    $aa->at(0,1) > $bb->at(0,0) &&
+    $aa->at(1,0) < $bb->at(1,1) &&
+    $aa->at(1,1) > $bb->at(1,0)
+  ){...}
+```
