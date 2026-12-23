@@ -1,6 +1,6 @@
 # PDL-Games
+<img width="598" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/9b1fa082-57f4-40d7-9d9b-0f58056d3309" />
 
-<img width="600" height="428" alt="glampdl" src="https://github.com/user-attachments/assets/b35c0214-bd36-4e55-81b7-8bf469d44bfd" />
 
 
 ## Learning PDL Through Gaming (Using GLAM)
