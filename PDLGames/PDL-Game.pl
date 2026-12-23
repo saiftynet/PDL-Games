@@ -10,19 +10,31 @@ my $WINDOW_HEIGHT=400;
 my $FPS=60.0;
 my $DELTA_TIME_SEC=1.0/$FPS;
 
-my $gl =new GLAM({height=>$WINDOW_HEIGHT,width=>$WINDOW_WIDTH,dt=>$DELTA_TIME_SEC});
+my $gl =new GLAM({height=>$WINDOW_HEIGHT,width=>$WINDOW_WIDTH,dt=>$DELTA_TIME_SEC,title=>"PDL Experiments"});
 my $idea =new Game($gl->{canvas});
 $idea->{engine}->addSprite({ points=>[[10,10],[20,20],[10,20],[20,10],[20,20]],
                              velocity=>[5,6],
                              bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                              onEdge=>"bounce",
                              name=>"test"});
-$idea->{engine}->addSprite({ random=>{n=>10,size=>20},,
+$idea->{engine}->addSprite({ polygon=>{n=>5,size=>50},,
                              velocity=>[2,5],
                              bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                              onEdge=>"reappear",
                              colour=>"red",
-                             name=>"test2"});                             
+                             name=>"test2"}); 
+$idea->{engine}->addSprite({ star=>{n=>5,size=>20},,
+                             velocity=>[-2,1],
+                             bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                             onEdge=>"reappear",
+                             colour=>"purple",
+                             name=>"test3"});    
+$idea->{engine}->addSprite({ star=>{n=>10,size=>10},,
+                             velocity=>[1,-4],
+                             bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                             onEdge=>"reappear",
+                             colour=>"purple",
+                             name=>"test4"});                                
 $gl->mainLoop(\&loop);
 
 sub loop{
