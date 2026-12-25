@@ -1,6 +1,6 @@
 package PDLGameEngine;
 use strict;use warnings;
-our $VERSION='0.051';
+our $VERSION='0.052';
 use PDL;
 sub new{
    my ($class,$w,$sprites)=@_;
@@ -82,7 +82,7 @@ sub new{
    my $self= {position => pdl($params{position}//[[0,0]]),
               velocity => pdl($params{velocity}//[[1,1]]),
               acc      => pdl($params{acc}//[[0,0]]),
-              spin     => pdl($params{acc}//[[0,0]]),
+              spin     => $params{spin}//0,
               bounds   => $params{bounds}//[[0,0],[100,100]],
               onEdge   => $params{onEdge} // "",
               name     => $params{name}//"",
@@ -134,13 +134,22 @@ sub update{
   $self->edgeBounce() if $self->{onEdge} eq "bounce";
   $self->edgeReappear() if $self->{onEdge} eq "reappear";
   $self->{points}+=$self->{velocity};
+  $self->spin($self->{spin}) if $self->{spin};;
 }
 
 sub edgeBounce{
   my ($self)=@_;
   my $edge=$self->edge();
-  $self->{velocity}->slice("0")*=-1 if ($edge->[0]) ;
-  $self->{velocity}->slice("1")*=-1 if ($edge->[1]) ;
+  if ($edge->[0]){
+    $self->{velocity}->slice("0")*=-1  ;
+    $self->{points}+=$self->{velocity};
+    $self->hFlip();
+  }
+  if ($edge->[1]){
+    $self->{velocity}->slice("1")*=-1  ;
+    $self->{points}+=$self->{velocity};
+    $self->vFlip();
+  }
   
 }
 
@@ -163,7 +172,7 @@ sub edge{
 sub boundingBox{
   my ($self)=@_;
   #my ($mins, $maxs) = $self->{points}->xchg(0, 1)->minmaximum;
-  return cat($self->{points}->xchg(0, 1)->minmaximum);
+  return cat(($self->{points}->xchg(0, 1)->minmaximum)[0,1]);
 }
 
 sub boundingCircle{
@@ -214,7 +223,39 @@ sub position{
 }
 
 
-sub center{
+sub vFlip{
+  my $self=shift;
+  my $a= $self->avgPoints();
+  $self->{points}-=$a;
+  $self->{points}*=[1,-1];
+  $self->{points}+=$a;
+}
+
+
+sub hFlip{
+  my $self=shift;
+  my $a= $self->avgPoints();
+  $self->{points}-=$a;
+  $self->{points}*=[-1,1];
+  $self->{points}+=$a;
+}
+
+sub spin{
+  my ($self,$theta)=@_;
+  my $a= $self->avgPoints();
+  $self->{points}-=$a;
+  $self->{points} x=[[cos($theta),-sin($theta)],[sin($theta),cos($theta)]];
+  $self->{points}+=$a;
   
   
+}
+
+sub avgPoints{
+  my $self=shift;
+  return $self->{points}->xchg(0, 1)->average();
+}
+
+sub modePoints{
+  my $self=shift;
+  return $self->boundingBox()->xchg(0, 1)->average;
 }
