@@ -138,7 +138,11 @@ specific values may be extracted using `at`.  Two bounding boxes from the above 
 ```
 #### old
 
-v0.05
-
+v0.051
+* polygons and stars
 <img width="598" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/9b1fa082-57f4-40d7-9d9b-0f58056d3309" />
+v0.052
+* center
+* spin
+* flip
 <img width="602" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/28160b53-916f-42ba-a6ce-3b351206dd50" />
