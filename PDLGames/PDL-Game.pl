@@ -34,7 +34,13 @@ $idea->{engine}->addSprite({ star=>{n=>10,size=>10},,
                              bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
                              onEdge=>"reappear",
                              colour=>"purple",
-                             name=>"test4"});                                
+                             name=>"test4"}); 
+$idea->{engine}->addSprite({ points=>[[250,100],[250,200],[150,200],[300,300],[450,200],[350,200],[350,100]],
+                             velocity=>[0,0],
+                             spin=>0.01,
+                             bounds=>[[0,0],[$WINDOW_WIDTH,$WINDOW_HEIGHT]],
+                             onEdge=>"bounce",
+                             name=>"center"});                                                      
 $gl->mainLoop(\&loop);
 
 sub loop{
