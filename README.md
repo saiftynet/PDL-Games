@@ -1,7 +1,6 @@
 # PDL-Games
-<img width="598" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/9b1fa082-57f4-40d7-9d9b-0f58056d3309" />
 
-
+<img width="602" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/64de1847-4c75-49c4-98ee-6a7ded84d104" />
 
 ## Learning PDL Through Gaming (Using GLAM)
 
@@ -137,3 +136,9 @@ specific values may be extracted using `at`.  Two bounding boxes from the above 
     $aa->at(1,1) > $bb->at(1,0)
   ){...}
 ```
+#### old
+
+v0.05
+
+<img width="598" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/9b1fa082-57f4-40d7-9d9b-0f58056d3309" />
+<img width="602" height="430" alt="glampdl" src="https://github.com/user-attachments/assets/28160b53-916f-42ba-a6ce-3b351206dd50" />
