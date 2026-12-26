@@ -5,4 +5,8 @@ for data analytics and numerical manipulations.  Much of its power remains acces
 power users and locating a specific functionality that helps one achieve a desired goal
 is often tricky.  Poring through the documentation is hard and this tutorial is merely an 
 attempt by someone who knows very little about PDL to make functionality, easy to find
-and easy to learn using graphical tools rather than textual illustrations.
+and easy to learn using graphical tools rather than textual illustrations. The current
+most comprehensive source that these pages will use is [The PDL Book](https://pdl.perl.org/?page=book/index)
+
+
+## Starting
