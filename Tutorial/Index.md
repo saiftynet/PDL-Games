@@ -9,4 +9,4 @@ and easy to learn using graphical tools rather than textual illustrations. The c
 most comprehensive source that these pages will use is [The PDL Book](https://pdl.perl.org/?page=book/index)
 
 
-## Starting
+## [Starting](Starting.md)
